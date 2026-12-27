@@ -57,13 +57,23 @@ MPDS provides primitives only — no `font-family` or semantic roles. Each proje
 
 ### Responsive metrics
 
-The default barrel imports **fluid metrics** using `clamp()` — values interpolate between mobile (480px) and desktop (1440px) viewports.
+The default barrel imports **fluid metrics** using `clamp()`. Font sizes and spacing scale in proportion to the window and reach their desktop size at a 2125px viewport:
+
+```
+value = clamp(MOBILE, DESKTOP * 100 / 2125 vw, DESKTOP)
+```
+
+For example `--mpds-font-size-10xl: clamp(36px, 4.5176vw, 96px)`. A narrower window shows the desktop design scaled down whole (a 1700px window is at 80%) until each token reaches its mobile floor. `--mpds-space-0` and `--mpds-space-1` are fixed.
+
+2125px is the full-size width: build your project's own layout tokens (container cap, page margin) around it so they reach full size at the same width as type and spacing. The `--mpds-site-*` tokens still assume the old 480–1440px range and are left for a separate decision.
 
 An alternative **breakpoint** file is available using media queries (mobile / tablet / desktop):
 
 ```css
 @import '@mattplays/mpds/css/mpds-metrics-breakpoints.css';
 ```
+
+Its modes approximate the fluid file in three steps: Mobile (≤1023px) uses the mobile values, Tablet (1024–1919px) uses the fluid rule evaluated at a 1440px window, and Desktop (≥1920px) uses the desktop values.
 
 ## Icons
 
@@ -99,4 +109,6 @@ npm run build:tokens   # Tokens only
 npm run build:icons    # Icon re-export only
 ```
 
-Source tokens live in `tokens/` (Figma Token Studio exports). Edit in Figma, re-export, then rebuild.
+Source tokens live in `tokens/` (Figma Token Studio exports). Edit in Figma, re-export, then rebuild. The fluid rule and its 2125px full-scale width live in `scripts/utils.ts` (`proportionalValue`, `FULL_SCALE_VW`).
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.

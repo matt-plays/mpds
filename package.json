@@ -1,6 +1,6 @@
 {
   "name": "@mattplays/mpds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Matt's Personal Design System — design tokens and iconography as CSS custom properties",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

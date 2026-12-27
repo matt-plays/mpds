@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { fluidValue, writeOutput, cssHeader, ROOT } from './utils.js';
+import { fluidValue, proportionalValue, writeOutput, cssHeader, ROOT } from './utils.js';
 
 interface MetricsTokenGroup {
   [key: string]: {
@@ -42,6 +42,11 @@ const TSHIRT_ALIASES: Record<string, string> = {
   '3xl': '336',
 };
 
+// Breakpoint modes. Tablet token values are the fluid rule evaluated at a
+// 1440px viewport: max(mobile, round(desktop * 1440 / FULL_SCALE_VW)).
+const TABLET_MIN_VW = 1024;
+const DESKTOP_MIN_VW = 1920;
+
 /** True for numeric space keys like "space-16", false for "space-md". */
 function isNumericSpace(key: string): boolean {
   return /^space-\d+$/.test(key);
@@ -70,7 +75,7 @@ export function buildMetrics(): void {
     const mVal = mobile['font-size'][key]?.$value;
     const dVal = desktop['font-size'][key]?.$value;
     if (mVal == null || dVal == null) continue;
-    fluidLines.push(`  --mpds-font-size-${step}: ${fluidValue(mVal, dVal)};`);
+    fluidLines.push(`  --mpds-font-size-${step}: ${proportionalValue(mVal, dVal)};`);
   }
 
   fluidLines.push('');
@@ -83,7 +88,7 @@ export function buildMetrics(): void {
     const mVal = mobile.space[key]?.$value;
     const dVal = desktop.space[key]?.$value;
     if (mVal == null || dVal == null) continue;
-    fluidLines.push(`  --mpds-space-${step}: ${fluidValue(mVal, dVal)};`);
+    fluidLines.push(`  --mpds-space-${step}: ${proportionalValue(mVal, dVal)};`);
   }
 
   fluidLines.push('');
@@ -104,7 +109,7 @@ export function buildMetrics(): void {
 
   fluidLines.push('');
 
-  // Site layout
+  // Site layout (still interpolated between 480 and 1440)
   fluidLines.push('  /* Site Layout */');
   for (const key of Object.keys(desktop.site)) {
     if (key.startsWith('$')) continue;
@@ -122,13 +127,21 @@ export function buildMetrics(): void {
 
   // ── Breakpoint output (media queries) ──
   const bpEntries = [
-    { data: mobile, query: '@media (max-width: 767px)', label: 'Mobile' },
+    {
+      data: mobile,
+      query: `@media (max-width: ${TABLET_MIN_VW - 1}px)`,
+      label: 'Mobile',
+    },
     {
       data: tablet,
-      query: '@media (min-width: 768px) and (max-width: 1279px)',
+      query: `@media (min-width: ${TABLET_MIN_VW}px) and (max-width: ${DESKTOP_MIN_VW - 1}px)`,
       label: 'Tablet',
     },
-    { data: desktop, query: '@media (min-width: 1280px)', label: 'Desktop' },
+    {
+      data: desktop,
+      query: `@media (min-width: ${DESKTOP_MIN_VW}px)`,
+      label: 'Desktop',
+    },
   ];
 
   const bpBlocks: string[] = [];

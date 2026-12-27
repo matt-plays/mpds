@@ -16,9 +16,35 @@ export function slugify(name: string): string {
     .replace(/\s+/g, '-');
 }
 
+/** Viewport width (px) at which proportional tokens reach their desktop value. */
+export const FULL_SCALE_VW = 2125;
+
+/**
+ * Generate a CSS clamp() value that scales in proportion to the viewport:
+ * the desktop value multiplied by (viewport / fullScaleVW), floored at the
+ * mobile value and capped at the desktop value.
+ *
+ *   clamp(MOBILE, DESKTOP * 100 / fullScaleVW vw, DESKTOP)
+ */
+export function proportionalValue(
+  mobileVal: number,
+  desktopVal: number,
+  fullScaleVW: number = FULL_SCALE_VW,
+): string {
+  if (mobileVal === desktopVal) return `${desktopVal}px`;
+
+  const min = Math.min(mobileVal, desktopVal);
+  const max = Math.max(mobileVal, desktopVal);
+  const vw = +((desktopVal * 100) / fullScaleVW).toFixed(4);
+
+  return `clamp(${min}px, ${vw}vw, ${max}px)`;
+}
+
 /**
  * Generate a CSS clamp() value that interpolates linearly between
  * a mobile value (at mobileVW) and a desktop value (at desktopVW).
+ * Used for the site layout tokens only; font sizes and spacing use
+ * proportionalValue().
  */
 export function fluidValue(
   mobileVal: number,
