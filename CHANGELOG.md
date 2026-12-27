@@ -10,7 +10,7 @@
 ### Unchanged
 
 - `--mpds-space-0` and `--mpds-space-1` stay fixed; spacing aliases and `--mpds-dimension-*` follow the numeric space tokens.
-- `--mpds-site-container-width`, `--mpds-site-viewport-width` and `--mpds-site-page-padding` still interpolate between 480px and 1440px.
+- The `--mpds-site-*` tokens still assume the old 480–1440px range and are left for a separate decision.
 - The breakpoint file keeps its ≤767 / 768–1279 / ≥1280 modes and its tablet and desktop values.
 
 ### Figma

@@ -63,7 +63,9 @@ The default barrel imports **fluid metrics** using `clamp()`. Font sizes and spa
 value = clamp(MOBILE, DESKTOP * 100 / 2125 vw, DESKTOP)
 ```
 
-For example `--mpds-font-size-10xl: clamp(36px, 4.5176vw, 96px)`. A narrower window shows the desktop design scaled down whole (a 1700px window is at 80%) until each token reaches its mobile floor. `--mpds-space-0` and `--mpds-space-1` are fixed. The `--mpds-site-*` tokens still interpolate between 480px and 1440px viewports.
+For example `--mpds-font-size-10xl: clamp(36px, 4.5176vw, 96px)`. A narrower window shows the desktop design scaled down whole (a 1700px window is at 80%) until each token reaches its mobile floor. `--mpds-space-0` and `--mpds-space-1` are fixed.
+
+2125px is the full-size width: build your project's own layout tokens (container cap, page margin) around it so they reach full size at the same width as type and spacing. The `--mpds-site-*` tokens still assume the old 480–1440px range and are left for a separate decision.
 
 An alternative **breakpoint** file is available using media queries (mobile / tablet / desktop):
 
