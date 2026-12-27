@@ -191,7 +191,7 @@
   "space": {
     "space-2xs": {
       "$type": "number",
-      "$value": 10,
+      "$value": 8,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1334",
         "com.figma.scopes": [
@@ -203,7 +203,7 @@
     },
     "space-xs": {
       "$type": "number",
-      "$value": 14,
+      "$value": 11,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1335",
         "com.figma.scopes": [
@@ -215,7 +215,7 @@
     },
     "space-sm": {
       "$type": "number",
-      "$value": 26,
+      "$value": 22,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1336",
         "com.figma.scopes": [
@@ -227,7 +227,7 @@
     },
     "space-md": {
       "$type": "number",
-      "$value": 40,
+      "$value": 33,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1337",
         "com.figma.scopes": [
@@ -239,7 +239,7 @@
     },
     "space-lg": {
       "$type": "number",
-      "$value": 66,
+      "$value": 54,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1338",
         "com.figma.scopes": [
@@ -251,7 +251,7 @@
     },
     "space-xl": {
       "$type": "number",
-      "$value": 101,
+      "$value": 87,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1339",
         "com.figma.scopes": [
@@ -263,7 +263,7 @@
     },
     "space-2xl": {
       "$type": "number",
-      "$value": 167,
+      "$value": 141,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1340",
         "com.figma.scopes": [
@@ -275,7 +275,7 @@
     },
     "space-3xl": {
       "$type": "number",
-      "$value": 280,
+      "$value": 228,
       "$extensions": {
         "com.figma.variableId": "VariableID:4383:3",
         "com.figma.scopes": [
