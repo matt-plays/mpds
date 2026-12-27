@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { fluidValue, writeOutput, cssHeader, ROOT } from './utils.js';
+import { fluidValue, proportionalValue, writeOutput, cssHeader, ROOT } from './utils.js';
 
 interface MetricsTokenGroup {
   [key: string]: {
@@ -70,7 +70,7 @@ export function buildMetrics(): void {
     const mVal = mobile['font-size'][key]?.$value;
     const dVal = desktop['font-size'][key]?.$value;
     if (mVal == null || dVal == null) continue;
-    fluidLines.push(`  --mpds-font-size-${step}: ${fluidValue(mVal, dVal)};`);
+    fluidLines.push(`  --mpds-font-size-${step}: ${proportionalValue(mVal, dVal)};`);
   }
 
   fluidLines.push('');
@@ -83,7 +83,7 @@ export function buildMetrics(): void {
     const mVal = mobile.space[key]?.$value;
     const dVal = desktop.space[key]?.$value;
     if (mVal == null || dVal == null) continue;
-    fluidLines.push(`  --mpds-space-${step}: ${fluidValue(mVal, dVal)};`);
+    fluidLines.push(`  --mpds-space-${step}: ${proportionalValue(mVal, dVal)};`);
   }
 
   fluidLines.push('');
@@ -104,7 +104,7 @@ export function buildMetrics(): void {
 
   fluidLines.push('');
 
-  // Site layout
+  // Site layout (still interpolated between 480 and 1440)
   fluidLines.push('  /* Site Layout */');
   for (const key of Object.keys(desktop.site)) {
     if (key.startsWith('$')) continue;

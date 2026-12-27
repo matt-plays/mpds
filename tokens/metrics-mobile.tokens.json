@@ -112,7 +112,7 @@
     },
     "font-size-6xl": {
       "$type": "number",
-      "$value": 28,
+      "$value": 26,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1327",
         "com.figma.scopes": [
@@ -123,7 +123,7 @@
     },
     "font-size-7xl": {
       "$type": "number",
-      "$value": 32,
+      "$value": 28,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1328",
         "com.figma.scopes": [
@@ -134,7 +134,7 @@
     },
     "font-size-8xl": {
       "$type": "number",
-      "$value": 36,
+      "$value": 32,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1329",
         "com.figma.scopes": [
@@ -145,7 +145,7 @@
     },
     "font-size-9xl": {
       "$type": "number",
-      "$value": 40,
+      "$value": 34,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1330",
         "com.figma.scopes": [
@@ -156,7 +156,7 @@
     },
     "font-size-10xl": {
       "$type": "number",
-      "$value": 44,
+      "$value": 36,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1331",
         "com.figma.scopes": [
@@ -167,7 +167,7 @@
     },
     "font-size-11xl": {
       "$type": "number",
-      "$value": 48,
+      "$value": 40,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1332",
         "com.figma.scopes": [
@@ -178,7 +178,7 @@
     },
     "font-size-12xl": {
       "$type": "number",
-      "$value": 54,
+      "$value": 44,
       "$extensions": {
         "com.figma.variableId": "VariableID:4154:1333",
         "com.figma.scopes": [
