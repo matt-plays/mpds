@@ -42,6 +42,11 @@ const TSHIRT_ALIASES: Record<string, string> = {
   '3xl': '336',
 };
 
+// Breakpoint modes. Tablet token values are the fluid rule evaluated at a
+// 1440px viewport: max(mobile, round(desktop * 1440 / FULL_SCALE_VW)).
+const TABLET_MIN_VW = 1024;
+const DESKTOP_MIN_VW = 1920;
+
 /** True for numeric space keys like "space-16", false for "space-md". */
 function isNumericSpace(key: string): boolean {
   return /^space-\d+$/.test(key);
@@ -122,13 +127,21 @@ export function buildMetrics(): void {
 
   // ── Breakpoint output (media queries) ──
   const bpEntries = [
-    { data: mobile, query: '@media (max-width: 767px)', label: 'Mobile' },
+    {
+      data: mobile,
+      query: `@media (max-width: ${TABLET_MIN_VW - 1}px)`,
+      label: 'Mobile',
+    },
     {
       data: tablet,
-      query: '@media (min-width: 768px) and (max-width: 1279px)',
+      query: `@media (min-width: ${TABLET_MIN_VW}px) and (max-width: ${DESKTOP_MIN_VW - 1}px)`,
       label: 'Tablet',
     },
-    { data: desktop, query: '@media (min-width: 1280px)', label: 'Desktop' },
+    {
+      data: desktop,
+      query: `@media (min-width: ${DESKTOP_MIN_VW}px)`,
+      label: 'Desktop',
+    },
   ];
 
   const bpBlocks: string[] = [];

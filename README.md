@@ -73,7 +73,7 @@ An alternative **breakpoint** file is available using media queries (mobile / ta
 @import '@mattplays/mpds/css/mpds-metrics-breakpoints.css';
 ```
 
-The breakpoint modes (≤767 / 768–1279 / ≥1280) predate the proportional rule and do not track the fluid file: they reach desktop sizes at 1280px.
+Its modes approximate the fluid file in three steps: Mobile (≤1023px) uses the mobile values, Tablet (1024–1919px) uses the fluid rule evaluated at a 1440px window, and Desktop (≥1920px) uses the desktop values.
 
 ## Icons
 
